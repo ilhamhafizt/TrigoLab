@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrigoLab | Trigonometry Learning Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shorcut icon" href="assets/shotcut.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <img src="assets/logo.png" alt="TrigoLab Logo" class="logo-img">
+            <div>
+                <h1 class="title">TrigoLab</h1>
+                <p class="subtitle">Interactive Trigonometry Learning Platform</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#introduction">Pendahuluan</a>
+        <a href="#fundamental">Konsep Dasar</a>
+        <a href="#examples">Contoh</a>
+        <a href="#tools">Alat</a>
+        <a href="#quiz">Penilaian</a>
+    </nav>
+
+    <!-- Main -->
+    <main class="container">
+        <section id="intro" class="card">
+            <h2>Pengantar Trigonometri</h2>
+            <p>Trigonometri adalah cabang matematika yang mempelajari hubungan antara sudut dan sisi segitiga. Trigonometri banyak digunakan dalam teknik, arsitektur, fisika, grafika komputer, dan banyak lagi.</p>
+            <div class="info-box">Tahukah Anda? Istilah "Trigonometri" berasal dari bahasa Yunani yang berarti "Pengukuran Segitiga".</div>
+        </section>
+        <section id="basics" class="card">
+            <h2>Konsep Dasar</h2>
+            <p>Dalam segitiga siku-siku, kita menggunakan tiga rasio trigonometri dasar:</p>
+            <ul>
+                <li><strong>Sinus (sin)</strong>: Sisi Depan / Sisi Miring</li>
+                <li><strong>Kosinus (cos)</strong>: Sisi Samping / Sisi Miring</li>
+                <li><strong>Tangen (tan)</strong>: Sisi Depan / Sisi Samping</li>
+            </ul>
+        </section>
+        <section id="examples" class="card">
+            <h2>Contoh Interaktif</h2>
+            <div class="subcard">
+                <h3>Hitung sisi depannya</h3>
+                <label>Sudut (°): <input type="number" id="angle1" value="30"></label>
+                <label>Sisi Miring: <input type="number" id="hyp1" value="10"></label>
+                <button onclick="calcOpposite()">Hitung</button>
+                <p id="resultOpp" class="result"></p>
+            </div>
+            <div class="subcard">
+                <h3>Selesaikan sin(x) = Nilai</h3>
+                <label>Nilai: <input type="number" id="sinVal" value="0.5" step="0.1"></label>
+                <button onclick="solveSin()">Selesaikan</button>
+                <p id="resultSin" class="result"></p>
+            </div>
+        </section>
+        <section id="tools" class="card">
+            <h2>Alat Pembelajaran</h2>
+            <div class="subcard">
+                <h3>Kalkulator Trigonometri</h3>
+                <label>Sudut: <input type="number" id="angleCalc"></label>
+                <label>Fungsi:
+                    <select id="funcCalc">
+                        <option value="sin">sin</option>
+                        <option value="cos">cos</option>
+                        <option value="tan">tan</option>
+                    </select>
+                </label>
+                <button onclick="calculateTrig()">Hitung</button>
+                <p id="calcResult" class="result"></p>
+            </div>
+            <div class="subcard">
+                <h3>Visualisasi Lingkaran Satuan</h3>
+                <label>Sudut: <input type="number" id="angleCircle"></label>
+                <button onclick="drawUnitCircle()">Render</button>
+                <canvas id="unitCircle" width="300" height="300"></canvas>
+                <p id="circleInfo" class="result"></p>
+            </div>
+        </section>
+        <section id="quiz" class="card">
+            <h2>Penilaian</h2>
+            <div class="progess-bar"><div id="progess"></div></div>
+            <div class="subcard">
+                <h3>1. Apa yang dimaksud dengan trigonometri?</h3>
+                <input type="radio" name="q1" value="b"> Cabang matematika yang berfokus pada hubungan antara sudut dan panjang sisi dalam segitiga.<br>
+                <input type="radio" name="q1" value="a"> Ilmu yang mempelajari sifat-sifat bangun ruang, seperti kubus, balok, dan limas.<br>
+                <input type="radio" name="q1" value="c"> Metode perhitungan yang digunakan untuk menentukan luas dan keliling lingkaran dan bangun datar lainnya.<br>
+                <button onclick="checkAnswer('q1','b')">Submit</button>
+                <p id="result1" class="result"></p>
+            </div>
+            <div class="subcard">
+                <h3>2. Jika sinθ = 0,6 dan sisi miring = 5, berapakah nilai sisi depan?</h3>
+                <input type="text" id="q2">
+                <button onclick="checkCalc('q2','3')">Submit</button>
+                <p id="result2" class="result"></p>
+            </div>
+            <div class="subcard">
+                <h3>3. Berapakah nilai dari cos(90°)?</h3>
+                <input type="text" id="q3">
+                <button onclick="checkCalc('q3','0')">Submit</button>
+                <p id="result3" class="result"></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+     <footer class="footer">
+        <p>© 2025 TrigoLab - Interactive Trigonometry Learning Platform</p>
+        <div class="social-container">
+            <a href="https://www.instagram.com/ihafizt/" target="_blank">Instagram</a>
+        </div>
+     </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
